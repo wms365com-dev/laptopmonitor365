@@ -1,11 +1,29 @@
 const express = require('express');
 const helmet = require('helmet');
 const path = require('path');
+const fs = require('fs');
 const Database = require('better-sqlite3');
 
 const PORT = process.env.PORT || 3000;
-const DEVICE_KEY = process.env.DEVICE_KEY || 'change-me-now';
-const DB_PATH = process.env.DB_PATH || '/data/monitor.sqlite';
+const DEVICE_KEY = process.env.DEVICE_KEY || 't470-main-laptop';
+
+function resolveDatabasePath() {
+  const requestedPath = process.env.DB_PATH || path.join(__dirname, 'data', 'monitor.sqlite');
+  const requestedDir = path.dirname(requestedPath);
+
+  try {
+    fs.mkdirSync(requestedDir, { recursive: true });
+    return requestedPath;
+  } catch (err) {
+    console.warn(`Could not create DB directory ${requestedDir}. Falling back to local app data folder.`, err.message);
+    const fallbackPath = path.join(__dirname, 'data', 'monitor.sqlite');
+    fs.mkdirSync(path.dirname(fallbackPath), { recursive: true });
+    return fallbackPath;
+  }
+}
+
+const DB_PATH = resolveDatabasePath();
+console.log(`Using SQLite database at: ${DB_PATH}`);
 
 const db = new Database(DB_PATH);
 db.pragma('journal_mode = WAL');

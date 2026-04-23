@@ -1,3 +1,35 @@
+# Laptop Monitor 365 - Railway DB Fix Build
+
+This version fixes the Railway crash: `Cannot open database because the directory does not exist`.
+
+## What changed
+
+- `server.js` now creates the SQLite database directory automatically.
+- If the requested DB folder cannot be created, it falls back to `/app/data/monitor.sqlite`.
+- Agent is preset to: `https://laptopmonitor365-production.up.railway.app/api/report`
+- Device key is preset to: `t470-main-laptop`
+
+## Deploy
+
+1. Copy these files into `C:\laptop-monitor-365`.
+2. Run `push_to_github.bat`.
+3. Railway should auto-redeploy from GitHub.
+4. Optional but recommended for permanent history: add a Railway Volume mounted to `/data` and set `DB_PATH=/data/monitor.sqlite`.
+
+## Railway Environment Variable
+
+Recommended:
+
+```text
+DEVICE_KEY=t470-main-laptop
+```
+
+Optional if using Railway volume:
+
+```text
+DB_PATH=/data/monitor.sqlite
+```
+
 # Laptop Monitor 365
 
 Railway-ready web dashboard + Windows PowerShell agent to track laptop performance historically.

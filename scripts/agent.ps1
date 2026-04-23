@@ -3,8 +3,8 @@
 # 2) Run once manually in PowerShell to test.
 # 3) Use install-agent-task.ps1 to schedule it every 5 minutes.
 
-$SERVER_URL = "https://YOUR-RAILWAY-APP.up.railway.app/api/report"
-$DEVICE_KEY = "change-me-now"
+$SERVER_URL = "https://laptopmonitor365-production.up.railway.app/api/report"
+$DEVICE_KEY = "t470-main-laptop"
 
 try {
   $cpuCounter = Get-Counter '\Processor(_Total)\% Processor Time'
