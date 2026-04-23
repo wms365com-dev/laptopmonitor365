@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Laptop Monitor 365</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Laptop Monitor 365</h1>
+      <p>Historical laptop activity, alerts, and safe optimization suggestions.</p>
+    </div>
+    <button onclick="loadDashboard()">Refresh</button>
+  </header>
+
+  <main>
+    <section class="cards">
+      <div class="card"><span>Computer</span><strong id="computerName">-</strong><small id="lastSeen">Waiting for agent...</small></div>
+      <div class="card"><span>CPU</span><strong id="cpu">-</strong><small>Current usage</small></div>
+      <div class="card"><span>RAM</span><strong id="ram">-</strong><small>Current usage</small></div>
+      <div class="card"><span>Disk Free</span><strong id="disk">-</strong><small>C drive</small></div>
+    </section>
+
+    <section class="panel">
+      <h2>Performance History</h2>
+      <canvas id="historyChart" height="110"></canvas>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Alerts & Suggestions</h2>
+        <div id="alerts"></div>
+      </div>
+      <div class="panel">
+        <h2>Latest Snapshot Details</h2>
+        <div id="snapshotDetails">No snapshot yet.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
